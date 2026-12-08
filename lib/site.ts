@@ -517,11 +517,11 @@ export const footerLinkGroups = [
     links: navLinks,
   },
   {
-    title: "Company",
+    title: "Watch",
     links: [
-      { label: "About", href: "#about" },
-      { label: "Creators", href: "#creators" },
-      { label: "Contact", href: "#contact" },
+      { label: "Midnight Radio", href: "/watch/midnight-radio" },
+      { label: "Static Bloom", href: "/watch/static-bloom" },
+      { label: "Velvet Circuit", href: "/watch/velvet-circuit" },
     ],
   },
 ] as const;

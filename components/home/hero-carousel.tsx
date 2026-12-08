@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { trendingTitles } from "@/lib/site";
 import { cn } from "cn";
 
@@ -42,7 +43,7 @@ export function HeroCarousel() {
                 fill
                 unoptimized
                 priority
-                sizes="100vw"
+                sizes="(min-width: 1024px) 65vw, 100vw"
                 className="object-cover object-[center_62%] [image-rendering:pixelated]"
               />
               <span
@@ -81,12 +82,12 @@ export function HeroCarousel() {
                 <p className="mt-4 text-base leading-7 text-[#eae6dc] sm:text-lg">
                   {slide.synopsis}
                 </p>
-                <a
+                <Link
                   href={`/watch/${slide.slug}`}
                   className="ui-bracket mt-5 inline-flex items-center gap-2 border-2 border-[#eae6dc] bg-[#7a1e1a] px-4 py-2 pixel-text text-[10px] uppercase text-[#c2b295] transition-colors hover:bg-[#7a1e1a]/85"
                 >
                   ▶ Launch stream
-                </a>
+                </Link>
               </div>
             </div>
           </div>

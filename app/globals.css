@@ -178,6 +178,15 @@
     background-size: 4px 4px, 100% 3px;
   }
 
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   .hazard-stripe {
     background-image: repeating-linear-gradient(
       45deg,

@@ -15,9 +15,12 @@ export function TrendingRail({ titles, title }: Props) {
   const railRef = useRef<HTMLDivElement>(null);
 
   function scroll(direction: number) {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     railRef.current?.scrollBy({
       left: direction * 380,
-      behavior: "smooth",
+      behavior: reduceMotion ? "auto" : "smooth",
     });
   }
 
@@ -54,11 +57,11 @@ export function TrendingRail({ titles, title }: Props) {
         className="no-scrollbar mt-3 flex gap-4 overflow-x-auto pb-4 pl-4 sm:pl-6 lg:pl-8"
         aria-label="Trending films"
       >
-        {titles.map((title, index) => {
+        {titles.map((item, index) => {
           const tone = cardTones[cardToneAt(index)];
           return (
             <article
-              key={title.slug}
+              key={item.slug}
               className={cn(
                 "group w-60 shrink-0 rounded-md border-2 bg-card p-4 platinum-card transition-all hover:-translate-y-1",
                 cardBorderAt(index),
@@ -75,17 +78,17 @@ export function TrendingRail({ titles, title }: Props) {
                   )}
                 >
                   <Star className="size-3 fill-current" aria-hidden />
-                  {title.rating}
+                  {item.rating}
                 </span>
               </div>
               <h3 className="mt-4 text-lg font-semibold tracking-tight text-foreground">
-                {title.title}
+                {item.title}
               </h3>
-              <p className="mt-1 text-sm text-muted-foreground">{title.meta}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{item.meta}</p>
               <div className="mt-4 h-1.5 rounded-[3px] bg-muted">
                 <div
                   className={cn("h-full rounded-[3px]", tone.bar)}
-                  style={{ width: title.rating }}
+                  style={{ width: item.rating }}
                 />
               </div>
             </article>
