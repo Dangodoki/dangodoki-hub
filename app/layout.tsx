@@ -1,32 +1,34 @@
 import type { Metadata } from "next";
-import { Press_Start_2P, VT323 } from "next/font/google";
+import { JetBrains_Mono, Pixelify_Sans } from "next/font/google";
 import "./globals.css";
 
-const pressStart = Press_Start_2P({
-  weight: "400",
-  variable: "--font-press-start-2p",
+const pixelify = Pixelify_Sans({
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-pixelify",
   subsets: ["latin"],
 });
 
-const vt323 = VT323({
-  weight: "400",
-  variable: "--font-vt323",
+const jetbrainsMono = JetBrains_Mono({
+  weight: ["500", "700"],
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Dangodoki — Indie anime, manga, and art",
+  title: "DANGODOKI — Indie Anime & Creator Hub",
   description:
-    "Dangodoki is a discoverable hub for indie anime, manga, galleries, and the creators behind them.",
+    "DANGODOKI is a user-uploaded indie anime and creator hub for streaming, manga, art, shorts, and creator shop drops.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${pressStart.variable} ${vt323.variable} dark h-full antialiased`}
+      className={`${pixelify.variable} ${jetbrainsMono.variable} dark h-full bg-void`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-void font-sans text-[#F0F6F7]">
+        {children}
+      </body>
     </html>
   );
 }

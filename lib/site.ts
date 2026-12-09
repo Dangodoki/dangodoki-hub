@@ -428,7 +428,7 @@ export const sections = {
   },
   shorts: {
     eyebrow: "02 // SHORTS",
-    title: "60 seconds of dangodoki",
+    title: "Shorts",
     description:
       "Quick hits, cosplay fittings, art drops, gaming clips, and sponsor moments in one swipeable rail.",
   },

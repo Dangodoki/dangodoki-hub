@@ -1,0 +1,29 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { CreatorFeedGrid } from "@/components/CreatorFeedGrid";
+import { FeedFilterBar } from "@/components/FeedFilterBar";
+import { feedFilters, type FeedFilter } from "@/lib/feed";
+
+export function FeedExplorer() {
+  const [filter, setFilter] = useState<FeedFilter>("ALL_DROPS");
+
+  useEffect(() => {
+    function handleFilter(event: Event) {
+      const detail = (event as CustomEvent<FeedFilter>).detail;
+      if (feedFilters.includes(detail)) {
+        setFilter(detail);
+      }
+    }
+
+    window.addEventListener("dangodoki:filter", handleFilter);
+    return () => window.removeEventListener("dangodoki:filter", handleFilter);
+  }, []);
+
+  return (
+    <section id="feed" className="scroll-mt-24 space-y-6">
+      <FeedFilterBar active={filter} onChange={setFilter} />
+      <CreatorFeedGrid filter={filter} />
+    </section>
+  );
+}
