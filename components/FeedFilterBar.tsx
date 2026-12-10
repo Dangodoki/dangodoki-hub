@@ -12,11 +12,12 @@ type FeedFilterBarProps = {
 export function FeedFilterBar({ active, onChange }: FeedFilterBarProps) {
   return (
     <div
+      id="categories"
       role="tablist"
       aria-label="Community feed filters"
-      className="pixel-menu platinum-box flex flex-wrap gap-2 p-2"
+      className="pixel-menu platinum-box flex scroll-mt-24 flex-wrap gap-2 p-2"
     >
-      {feedFilters.map((filter) => {
+      {feedFilters.filter((filter) => filter !== "SHORTS").map((filter) => {
         const selected = filter === active;
         return (
           <button
@@ -26,7 +27,7 @@ export function FeedFilterBar({ active, onChange }: FeedFilterBarProps) {
             aria-selected={selected}
             onClick={() => onChange(filter)}
             className={cn(
-              "group flex items-center gap-2 border-2 px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.12em] transition-colors",
+              "group flex min-w-28 flex-1 items-center justify-center gap-2 border-2 px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.12em] transition-colors",
               selected
                 ? "border-cyan-bright bg-cyan-core/15 text-white"
                 : "border-slate-border/60 bg-void/50 text-[#9db4b8] hover:border-cyan-core hover:bg-cyan-core/10 hover:text-white",

@@ -1,0 +1,107 @@
+"use client";
+
+import { useRef } from "react";
+import Link from "next/link";
+import { CoverArt, type CoverScene } from "@/components/CoverArt";
+import { trendingTitles } from "@/lib/site";
+
+const trendingScenes: CoverScene[] = [
+  "midnight-radio",
+  "static-bloom",
+  "neon-alley",
+  "moonlit-signals",
+  "vhs-static",
+  "cel-rain",
+  "ink-wash",
+  "rooftop-signal",
+  "dango-loop",
+  "chibi-turn",
+];
+
+const trending = trendingTitles.slice(0, 20);
+
+export function TrendingRail() {
+  const railRef = useRef<HTMLDivElement>(null);
+
+  function scrollRail(direction: 1 | -1) {
+    const rail = railRef.current;
+    if (!rail) return;
+    rail.scrollBy({
+      left: direction * rail.clientWidth * 0.8,
+      behavior: "smooth",
+    });
+  }
+
+  return (
+    <section id="trending" className="scroll-mt-24">
+      <div className="relative left-1/2 w-screen -translate-x-1/2 px-4 sm:px-6 lg:px-8">
+      <div className="mb-5 flex items-center gap-3">
+        <span className="hazard-stripe h-2 w-8 shrink-0" aria-hidden />
+        <h2 className="font-display text-xl font-bold uppercase text-white">
+          [ Trending ]
+        </h2>
+        <span className="pixel-divider flex-1" aria-hidden />
+        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-border">
+          {`${trending.length} // TRENDING_NOW`}
+        </span>
+      </div>
+
+      <div className="relative">
+        <div
+          ref={railRef}
+          className="no-scrollbar flex gap-4 overflow-x-auto pb-4"
+        >
+          {trending.map((title, index) => (
+            <Link
+              key={title.slug}
+              href={`/watch/${title.slug}`}
+              className="platinum-box group relative aspect-[6/5] w-40 shrink-0 overflow-hidden p-0 sm:w-52"
+            >
+              <div className="absolute inset-0 overflow-hidden">
+                <div className="absolute inset-0 transition-transform duration-300 group-hover:scale-105">
+                  <CoverArt scene={trendingScenes[index % trendingScenes.length]} />
+                </div>
+                <div className="absolute inset-0 pixel-dither opacity-45" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+              </div>
+
+              <span className="absolute left-3 top-3 border-2 border-void bg-void/85 px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-cyan-bright glitch-badge">
+                [ {title.rating} ]
+              </span>
+              <span className="stamp-badge absolute right-3 top-3 border-2 border-void bg-stencil-red px-2 py-1 font-mono text-[9px] font-bold uppercase text-white glitch-badge">
+                <span className="stamp-badge__label">{title.status}</span>
+              </span>
+
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-void via-void/85 to-transparent p-2.5 pt-9">
+                <p className="line-clamp-1 text-sm font-semibold leading-5 text-white">
+                  {title.title}
+                </p>
+                <p className="mt-1 font-mono text-[10px] text-cyan-core">
+                  {title.meta}
+                </p>
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          aria-label="Scroll trending left"
+          onClick={() => scrollRail(-1)}
+          className="absolute left-5 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center border-2 border-slate-border bg-void/85 font-display text-sm text-cyan-bright transition-colors hover:border-cyan-bright hover:bg-cyan-core/15"
+        >
+          ◀
+        </button>
+        <button
+          type="button"
+          aria-label="Scroll trending right"
+          onClick={() => scrollRail(1)}
+          className="absolute right-5 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center border-2 border-slate-border bg-void/85 font-display text-sm text-cyan-bright transition-colors hover:border-cyan-bright hover:bg-cyan-core/15"
+        >
+          ▶
+        </button>
+      </div>
+      </div>
+    </section>
+  );
+}

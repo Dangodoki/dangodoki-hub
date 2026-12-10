@@ -7,6 +7,7 @@ const mediumBadges: Record<FeedMedium, string> = {
   MANGA: "MANGA",
   ART: "ART",
   SHORTS: "SHORT",
+  COSPLAY: "COSPLAY",
   SHOP: "SHOP",
 };
 

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type DragEvent } from "react";
 import { cn } from "cn";
 
-const mediums = ["ANIME", "MANGA", "ART", "SHORT", "SHOP ITEM"] as const;
+const mediums = ["ANIME", "MANGA", "ART", "SHORTS", "SHOP"] as const;
 type UploadMedium = (typeof mediums)[number];
 
 type UploadModalProps = {

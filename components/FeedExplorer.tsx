@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { CreatorFeedGrid } from "@/components/CreatorFeedGrid";
 import { FeedFilterBar } from "@/components/FeedFilterBar";
+import { TrendingRail } from "@/components/TrendingRail";
 import { feedFilters, type FeedFilter } from "@/lib/feed";
 
 export function FeedExplorer() {
@@ -22,7 +23,10 @@ export function FeedExplorer() {
 
   return (
     <section id="feed" className="scroll-mt-24 space-y-6">
-      <FeedFilterBar active={filter} onChange={setFilter} />
+      <div className="relative left-1/2 w-screen -translate-x-1/2 px-4 sm:px-6 lg:px-8">
+        <FeedFilterBar active={filter} onChange={setFilter} />
+      </div>
+      <TrendingRail />
       <CreatorFeedGrid filter={filter} />
     </section>
   );

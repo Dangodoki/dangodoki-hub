@@ -10,7 +10,8 @@ const mediumLinks: { number: string; label: string; medium: FeedFilter }[] = [
   { number: "02", label: "MANGA", medium: "MANGA" },
   { number: "03", label: "ART", medium: "ART" },
   { number: "04", label: "SHORTS", medium: "SHORTS" },
-  { number: "05", label: "SHOP", medium: "SHOP" },
+  { number: "05", label: "COSPLAY", medium: "COSPLAY" },
+  { number: "06", label: "SHOP", medium: "SHOP" },
 ];
 
 function dispatchFilter(medium: FeedFilter) {

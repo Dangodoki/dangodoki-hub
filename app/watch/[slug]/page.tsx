@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -5,6 +6,22 @@ import { trendingTitles } from "@/lib/site";
 
 export function generateStaticParams() {
   return trendingTitles.map((title) => ({ slug: title.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const title = trendingTitles.find((item) => item.slug === slug);
+
+  if (!title) return {};
+
+  return {
+    title: `${title.title} — DANGODOKI`,
+    description: title.synopsis,
+  };
 }
 
 export default async function WatchPage({

@@ -4,9 +4,9 @@ export const site = {
 } as const;
 
 export const navLinks = [
-  { label: "Trending", href: "#trending" },
-  { label: "Shorts", href: "#shorts" },
-  { label: "Categories", href: "#categories" },
+  { label: "Trending", href: "/#trending" },
+  { label: "Shorts", href: "/#shorts" },
+  { label: "Categories", href: "/#categories" },
 ] as const;
 
 export const hero = {
@@ -15,8 +15,8 @@ export const hero = {
   description:
     "Dangodoki brings indie anime, manga, and art into one discoverable hub. Find new worlds, support creators, and keep everything you love in one place.",
   meta: ["Featured", "2026", "Indie", "Anime • Manga • Art"],
-  primaryCta: { label: "Start exploring", href: "#trending" },
-  secondaryCta: { label: "See shorts", href: "#shorts" },
+  primaryCta: { label: "Start exploring", href: "/#feed" },
+  secondaryCta: { label: "See shorts", href: "/#shorts" },
 } as const;
 
 export const heroCarouselItems = [

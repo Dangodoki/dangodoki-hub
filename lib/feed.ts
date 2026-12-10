@@ -6,6 +6,7 @@ export const feedFilters = [
   "MANGA",
   "ART",
   "SHORTS",
+  "COSPLAY",
   "SHOP",
 ] as const;
 
@@ -106,10 +107,10 @@ export const feedItems: FeedItem[] = [
     tag: "DROP",
   },
   {
-    id: "short-01",
+    id: "cosplay-01",
     art: "cosplay-fit",
-    medium: "SHORTS",
-    badge: "SHORT",
+    medium: "COSPLAY",
+    badge: "COSPLAY",
     title: "Cosplay test fit",
     handle: "mika.frames",
     likes: "2.1K",
