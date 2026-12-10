@@ -1,4 +1,8 @@
+"use client";
+
+import { useRef } from "react";
 import { PixelPlay } from "@/components/PixelIcons";
+import { CoverArt, type CoverScene } from "@/components/CoverArt";
 
 const shortTitles = [
   "Neon alley loop",
@@ -56,16 +60,33 @@ const shorts = Array.from({ length: 30 }, (_, i) => ({
   isNew: i % 6 === 0,
 }));
 
-const thumbStyles = [
-  "radial-gradient(circle at 30% 24%, rgba(60, 232, 255, 0.3), transparent 42%), linear-gradient(160deg, #0e1f22 0%, #041012 76%)",
-  "radial-gradient(circle at 70% 30%, rgba(200, 40, 40, 0.24), transparent 40%), linear-gradient(140deg, #10272b 0%, #041012 74%)",
-  "radial-gradient(circle at 50% 78%, rgba(30, 155, 176, 0.28), transparent 46%), linear-gradient(120deg, #0a1a1d 0%, #02090b 72%)",
-  "radial-gradient(circle at 26% 68%, rgba(74, 124, 133, 0.3), transparent 44%), linear-gradient(150deg, #0d2024 0%, #000000 76%)",
-  "radial-gradient(circle at 76% 66%, rgba(60, 232, 255, 0.2), transparent 42%), linear-gradient(130deg, #0b1d20 0%, #041012 74%)",
-  "radial-gradient(circle at 50% 28%, rgba(200, 40, 40, 0.18), transparent 38%), linear-gradient(145deg, #0e1f22 0%, #02090b 78%)",
-] as const;
+const shortScenes: CoverScene[] = [
+  "neon-alley",
+  "cosplay-fit",
+  "op-reaction",
+  "studio-tour",
+  "vhs-static",
+  "speedpaint",
+  "chibi-turn",
+  "cel-rain",
+  "frame-breakdown",
+  "ink-wash",
+  "dango-loop",
+  "rooftop-signal",
+];
 
 export function ShortsStrip() {
+  const railRef = useRef<HTMLDivElement>(null);
+
+  function scrollRail(direction: 1 | -1) {
+    const rail = railRef.current;
+    if (!rail) return;
+    rail.scrollBy({
+      left: direction * rail.clientWidth * 0.8,
+      behavior: "smooth",
+    });
+  }
+
   return (
     <section id="shorts" className="scroll-mt-24 pt-8">
       <div className="mb-5 flex items-center gap-3 px-4 sm:px-6 lg:px-8">
@@ -79,18 +100,23 @@ export function ShortsStrip() {
         </span>
       </div>
 
-      <div className="px-4 sm:px-6 lg:px-8">
-        <div className="no-scrollbar flex gap-4 overflow-x-auto pb-4">
+      <div className="relative px-4 sm:px-6 lg:px-8">
+        <div
+          ref={railRef}
+          className="no-scrollbar flex gap-4 overflow-x-auto pb-4"
+        >
           {shorts.map((short, index) => (
             <article
               key={`${short.title}-${index}`}
               className="platinum-box group relative aspect-[9/16] w-36 shrink-0 overflow-hidden p-0 sm:w-44"
             >
-              <div
-                className="absolute inset-0"
-                style={{ background: thumbStyles[index % thumbStyles.length] }}
-              />
-              <div className="absolute inset-0 pixel-dither opacity-60" />
+              <div className="absolute inset-0 overflow-hidden">
+                <div className="absolute inset-0 transition-transform duration-300 group-hover:scale-105">
+                  <CoverArt scene={shortScenes[index % shortScenes.length]} />
+                </div>
+                <div className="absolute inset-0 pixel-dither opacity-45" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+              </div>
 
               <span className="absolute left-3 top-3 border-2 border-void bg-void/85 px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-cyan-bright glitch-badge">
                 [ {short.tag} ]
@@ -122,6 +148,23 @@ export function ShortsStrip() {
             </article>
           ))}
         </div>
+
+        <button
+          type="button"
+          aria-label="Scroll shorts left"
+          onClick={() => scrollRail(-1)}
+          className="absolute left-5 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center border-2 border-slate-border bg-void/85 font-display text-sm text-cyan-bright transition-colors hover:border-cyan-bright hover:bg-cyan-core/15"
+        >
+          ◀
+        </button>
+        <button
+          type="button"
+          aria-label="Scroll shorts right"
+          onClick={() => scrollRail(1)}
+          className="absolute right-5 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center border-2 border-slate-border bg-void/85 font-display text-sm text-cyan-bright transition-colors hover:border-cyan-bright hover:bg-cyan-core/15"
+        >
+          ▶
+        </button>
       </div>
     </section>
   );

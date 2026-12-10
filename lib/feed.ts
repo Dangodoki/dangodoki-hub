@@ -1,3 +1,5 @@
+import type { CoverScene } from "@/components/CoverArt";
+
 export const feedFilters = [
   "ALL_DROPS",
   "ANIME",
@@ -22,11 +24,13 @@ export type FeedItem = {
   action: string;
   tag?: "NEW" | "LIVE" | "DROP";
   runtime?: string;
+  art: CoverScene;
 };
 
 export const feedItems: FeedItem[] = [
   {
     id: "anime-01",
+    art: "midnight-radio",
     medium: "ANIME",
     badge: "ANIME",
     title: "Midnight Radio — S01E01",
@@ -39,6 +43,7 @@ export const feedItems: FeedItem[] = [
   },
   {
     id: "anime-02",
+    art: "static-bloom",
     medium: "ANIME",
     badge: "ANIME",
     title: "Static Bloom — EP.02",
@@ -51,6 +56,7 @@ export const feedItems: FeedItem[] = [
   },
   {
     id: "manga-01",
+    art: "paper-cranes",
     medium: "MANGA",
     badge: "MANGA",
     title: "Paper Cranes Ch.18",
@@ -63,6 +69,7 @@ export const feedItems: FeedItem[] = [
   },
   {
     id: "manga-02",
+    art: "moonlit-signals",
     medium: "MANGA",
     badge: "MANGA",
     title: "Moonlit Signals Vol.2",
@@ -74,6 +81,7 @@ export const feedItems: FeedItem[] = [
   },
   {
     id: "art-01",
+    art: "neon-shrine",
     medium: "ART",
     badge: "ART",
     title: "Neon Shrine Gallery Drop",
@@ -86,6 +94,7 @@ export const feedItems: FeedItem[] = [
   },
   {
     id: "art-02",
+    art: "chrome-petals",
     medium: "ART",
     badge: "ART",
     title: "Chrome Petals Y2K Series",
@@ -98,6 +107,7 @@ export const feedItems: FeedItem[] = [
   },
   {
     id: "short-01",
+    art: "cosplay-fit",
     medium: "SHORTS",
     badge: "SHORT",
     title: "Cosplay test fit",
@@ -111,6 +121,7 @@ export const feedItems: FeedItem[] = [
   },
   {
     id: "short-02",
+    art: "op-reaction",
     medium: "SHORTS",
     badge: "WIP",
     title: "New OP reaction",
@@ -124,6 +135,7 @@ export const feedItems: FeedItem[] = [
   },
   {
     id: "short-03",
+    art: "studio-tour",
     medium: "SHORTS",
     badge: "WIP",
     title: "Studio tour BTS",
@@ -136,6 +148,7 @@ export const feedItems: FeedItem[] = [
   },
   {
     id: "shop-01",
+    art: "holo-tee",
     medium: "SHOP",
     badge: "SHOP",
     title: "Holo tee — Signal Static",
@@ -148,6 +161,7 @@ export const feedItems: FeedItem[] = [
   },
   {
     id: "shop-02",
+    art: "enamel-pins",
     medium: "SHOP",
     badge: "SHOP",
     title: "Enamel pin set",
@@ -160,6 +174,7 @@ export const feedItems: FeedItem[] = [
   },
   {
     id: "shop-03",
+    art: "badge-pack",
     medium: "SHOP",
     badge: "SHOP",
     title: "Badge pack — Collector set",

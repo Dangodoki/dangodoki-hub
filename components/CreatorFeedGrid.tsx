@@ -1,17 +1,6 @@
 import { feedItems, type FeedFilter, type FeedMedium } from "@/lib/feed";
 import { PixelHeart, PixelStar } from "@/components/PixelIcons";
-
-const mediumThumbs: Record<FeedMedium, string> = {
-  ANIME:
-    "radial-gradient(circle at 30% 24%, rgba(60, 232, 255, 0.3), transparent 42%), linear-gradient(135deg, #0e1f22 0%, #041012 76%)",
-  MANGA:
-    "radial-gradient(circle at 70% 28%, rgba(30, 155, 176, 0.28), transparent 42%), linear-gradient(150deg, #0d2024 0%, #02090b 74%)",
-  ART: "radial-gradient(circle at 50% 76%, rgba(74, 124, 133, 0.3), transparent 44%), linear-gradient(120deg, #0b1d20 0%, #000000 78%)",
-  SHORTS:
-    "radial-gradient(circle at 28% 30%, rgba(200, 40, 40, 0.22), transparent 40%), linear-gradient(160deg, #10272b 0%, #041012 72%)",
-  SHOP:
-    "radial-gradient(circle at 72% 68%, rgba(60, 232, 255, 0.2), transparent 42%), linear-gradient(140deg, #0e1f22 0%, #02090b 76%)",
-};
+import { CoverArt } from "@/components/CoverArt";
 
 const mediumBadges: Record<FeedMedium, string> = {
   ANIME: "ANIME",
@@ -46,12 +35,13 @@ export function CreatorFeedGrid({ filter }: CreatorFeedGridProps) {
 
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {visible.map((item) => (
-          <article key={item.id} className="platinum-box overflow-hidden p-0">
-            <div
-              className="relative aspect-[4/3] border-b-2 border-slate-border/60"
-              style={{ background: mediumThumbs[item.medium] }}
-            >
-              <div className="absolute inset-0 pixel-dither opacity-50" />
+          <article key={item.id} className="group platinum-box overflow-hidden p-0">
+            <div className="relative aspect-[4/3] overflow-hidden border-b-2 border-slate-border/60">
+              <div className="absolute inset-0 transition-transform duration-300 group-hover:scale-105">
+                <CoverArt scene={item.art} />
+              </div>
+              <div className="absolute inset-0 pixel-dither opacity-40" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
               <span className="absolute left-3 top-3 border-2 border-void bg-void/85 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-cyan-bright glitch-badge">
                 [ {mediumBadges[item.medium]} ]
               </span>

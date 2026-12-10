@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "cn";
+import { CoverArt, type CoverScene } from "@/components/CoverArt";
 
 type HeroAction = {
   label: string;
@@ -18,7 +19,7 @@ type HeroSlide = {
   synopsis: string;
   primary: HeroAction;
   secondary: HeroAction;
-  art: string;
+  scene: CoverScene;
 };
 
 const slides: HeroSlide[] = [
@@ -33,7 +34,7 @@ const slides: HeroSlide[] = [
       "A late-night pirate signal pulls an underground crew into a neon-drenched conspiracy above the city. Season 01 is now streaming exclusively on Dangodoki.",
     primary: { label: "▶ WATCH EP. 01", href: "#feed" },
     secondary: { label: "+ ADD TO LIST", href: "#feed" },
-    art: "radial-gradient(circle at 72% 30%, rgba(60, 232, 255, 0.34), transparent 38%), radial-gradient(circle at 84% 74%, rgba(200, 40, 40, 0.26), transparent 36%), linear-gradient(120deg, #0e1f22 0%, #041012 74%)",
+    scene: "midnight-radio",
   },
   {
     id: "paper-cranes",
@@ -46,7 +47,7 @@ const slides: HeroSlide[] = [
       "Every folded crane returns a memory the city tried to burn. Follow a reluctant archivist through rain-black alleys and false endings in this vertical dark-fantasy serial.",
     primary: { label: "▶ READ CH. 18", href: "#feed" },
     secondary: { label: "+ ADD TO LIST", href: "#feed" },
-    art: "radial-gradient(circle at 68% 24%, rgba(30, 155, 176, 0.32), transparent 40%), radial-gradient(circle at 80% 70%, rgba(74, 124, 133, 0.24), transparent 38%), linear-gradient(150deg, #10333a 0%, #041012 76%)",
+    scene: "paper-cranes",
   },
   {
     id: "neon-alley-loop",
@@ -59,7 +60,7 @@ const slides: HeroSlide[] = [
       "A 42-second animated loop built from live-painted frames, VHS tracking errors, and a synth pulse that never resolves. Premiering now as a creator drop.",
     primary: { label: "▶ WATCH PREMIERE", href: "#feed" },
     secondary: { label: "+ ADD TO LIST", href: "#feed" },
-    art: "radial-gradient(circle at 70% 34%, rgba(200, 40, 40, 0.28), transparent 36%), radial-gradient(circle at 78% 68%, rgba(60, 232, 255, 0.26), transparent 40%), linear-gradient(135deg, #0e1f22 0%, #02090b 78%)",
+    scene: "neon-alley",
   },
   {
     id: "chrome-petals",
@@ -72,7 +73,7 @@ const slides: HeroSlide[] = [
       "A limited artbook of reflective botanicals, scanned zines, and hand-finished cover variants. Limited run, numbered prints, and a digital archive for every collector.",
     primary: { label: "$34 • BUY", href: "#feed" },
     secondary: { label: "+ ADD TO LIST", href: "#feed" },
-    art: "radial-gradient(circle at 66% 28%, rgba(60, 232, 255, 0.24), transparent 40%), radial-gradient(circle at 82% 72%, rgba(30, 155, 176, 0.2), transparent 38%), linear-gradient(140deg, #0b1d20 0%, #000000 78%)",
+    scene: "chrome-petals",
   },
   {
     id: "moonlit-signals",
@@ -85,7 +86,7 @@ const slides: HeroSlide[] = [
       "A night-shift radio host collects callers who claim the static knows their names. Each chapter tunes into a new frequency across a sleeping port city.",
     primary: { label: "▶ READ CH. 03", href: "#feed" },
     secondary: { label: "+ ADD TO LIST", href: "#feed" },
-    art: "radial-gradient(circle at 62% 30%, rgba(60, 232, 255, 0.3), transparent 40%), radial-gradient(circle at 78% 70%, rgba(74, 124, 133, 0.22), transparent 38%), linear-gradient(145deg, #123a3f 0%, #041012 76%)",
+    scene: "moonlit-signals",
   },
   {
     id: "static-bloom-ep02",
@@ -98,7 +99,7 @@ const slides: HeroSlide[] = [
       "The signal-bloom mecha wakes to find the city rewriting its own weather. Episode 02 escalates the broadcast war above the rust rooftops.",
     primary: { label: "▶ WATCH EP. 02", href: "#feed" },
     secondary: { label: "+ ADD TO LIST", href: "#feed" },
-    art: "radial-gradient(circle at 70% 28%, rgba(200, 40, 40, 0.26), transparent 38%), radial-gradient(circle at 80% 72%, rgba(60, 232, 255, 0.24), transparent 40%), linear-gradient(130deg, #0e1f22 0%, #02090b 78%)",
+    scene: "static-bloom",
   },
   {
     id: "rooftop-signal",
@@ -111,7 +112,7 @@ const slides: HeroSlide[] = [
       "Four high-res scans of a rain-lit broadcast tower, packaged as a wallpaper drop with optional print-ready files for collectors.",
     primary: { label: "INSPECT", href: "#feed" },
     secondary: { label: "+ ADD TO LIST", href: "#feed" },
-    art: "radial-gradient(circle at 68% 26%, rgba(30, 155, 176, 0.34), transparent 40%), radial-gradient(circle at 82% 70%, rgba(60, 232, 255, 0.18), transparent 38%), linear-gradient(155deg, #0d2024 0%, #000000 78%)",
+    scene: "rooftop-signal",
   },
   {
     id: "dango-daily-loop",
@@ -124,7 +125,7 @@ const slides: HeroSlide[] = [
       "A daily 45-second vertical clip of studio snacks, render fails, and the occasional miracle frame. New drop every evening.",
     primary: { label: "▶ WATCH SHORT", href: "#feed" },
     secondary: { label: "+ ADD TO LIST", href: "#feed" },
-    art: "radial-gradient(circle at 72% 32%, rgba(200, 40, 40, 0.24), transparent 38%), radial-gradient(circle at 78% 68%, rgba(60, 232, 255, 0.28), transparent 40%), linear-gradient(125deg, #10272b 0%, #041012 76%)",
+    scene: "dango-loop",
   },
   {
     id: "crane-signal-poster",
@@ -137,7 +138,7 @@ const slides: HeroSlide[] = [
       "A numbered 18x24 poster from the Paper Cranes archive, printed on uncoated stock with a hand-stamped edition mark.",
     primary: { label: "$18 • BUY", href: "#feed" },
     secondary: { label: "+ ADD TO LIST", href: "#feed" },
-    art: "radial-gradient(circle at 64% 28%, rgba(60, 232, 255, 0.22), transparent 40%), radial-gradient(circle at 80% 72%, rgba(30, 155, 176, 0.18), transparent 38%), linear-gradient(150deg, #0b1d20 0%, #000000 80%)",
+    scene: "crane-poster",
   },
   {
     id: "afterhours-tour",
@@ -150,7 +151,7 @@ const slides: HeroSlide[] = [
       "A backstage tour of the render room, sound booth, and the wall of rejected frames that made the cut. Shot handheld on location.",
     primary: { label: "▶ WATCH BTS", href: "#feed" },
     secondary: { label: "+ ADD TO LIST", href: "#feed" },
-    art: "radial-gradient(circle at 70% 30%, rgba(74, 124, 133, 0.28), transparent 40%), radial-gradient(circle at 82% 70%, rgba(200, 40, 40, 0.2), transparent 38%), linear-gradient(135deg, #0e1f22 0%, #02090b 78%)",
+    scene: "studio-tour",
   },
 ];
 
@@ -214,7 +215,7 @@ export function HeroCarousel() {
                 isActive ? "opacity-100" : "pointer-events-none opacity-0",
               )}
             >
-              <div className="absolute inset-0" style={{ background: slide.art }} />
+              <div className="absolute inset-0"><CoverArt scene={slide.scene} /></div>
               <div className="absolute inset-0 pixel-dither opacity-40" />
               <div
                 className="absolute inset-0 opacity-[0.07]"
