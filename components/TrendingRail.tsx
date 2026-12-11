@@ -57,7 +57,7 @@ export function TrendingRail({
 
   return (
     <section id={id} className="scroll-mt-24">
-      <div className="relative left-1/2 w-screen -translate-x-1/2 px-4 sm:px-6 lg:px-8">
+      <div className="relative left-1/2 w-screen -translate-x-1/2 px-4 sm:px-6 lg:w-[calc(100vw-15rem)] lg:px-8">
       {showHeader ? (
         <div className="mb-5 flex items-center gap-3">
           <span className="hazard-stripe h-2 w-8 shrink-0" aria-hidden />

@@ -23,7 +23,7 @@ export function FeedExplorer() {
 
   return (
     <section id="feed" className="mt-6 scroll-mt-24 space-y-6">
-      <div className="relative left-1/2 w-screen -translate-x-1/2 px-4 sm:px-6 lg:px-8">
+      <div className="relative left-1/2 w-screen -translate-x-1/2 px-4 sm:px-6 lg:w-[calc(100vw-15rem)] lg:px-8">
         <FeedFilterBar active={filter} onChange={setFilter} />
       </div>
       <TrendingRail id="trending" title="Trending" countLabel="TRENDING_NOW" />
