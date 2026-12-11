@@ -108,7 +108,7 @@ export function ShortsStrip() {
           {shorts.map((short, index) => (
             <article
               key={`${short.title}-${index}`}
-              className="platinum-box group relative aspect-[9/16] w-44 shrink-0 overflow-hidden p-0 sm:w-56"
+              className="group relative aspect-[9/16] w-44 shrink-0 overflow-hidden border-2 border-slate-border bg-void p-0 transition-colors hover:border-cyan-bright sm:w-56"
             >
               <div className="absolute inset-0 overflow-hidden">
                 <div className="absolute inset-0 transition-transform duration-300 group-hover:scale-105">
@@ -153,7 +153,7 @@ export function ShortsStrip() {
           type="button"
           aria-label="Scroll shorts left"
           onClick={() => scrollRail(-1)}
-          className="absolute left-5 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center border-2 border-slate-border bg-void/85 font-display text-sm text-cyan-bright transition-colors hover:border-cyan-bright hover:bg-cyan-core/15"
+          className="scroll-arrow-left absolute left-5 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center p-0 font-display text-sm text-cyan-bright"
         >
           ◀
         </button>
@@ -161,7 +161,7 @@ export function ShortsStrip() {
           type="button"
           aria-label="Scroll shorts right"
           onClick={() => scrollRail(1)}
-          className="absolute right-5 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center border-2 border-slate-border bg-void/85 font-display text-sm text-cyan-bright transition-colors hover:border-cyan-bright hover:bg-cyan-core/15"
+          className="scroll-arrow-right absolute right-5 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center p-0 font-display text-sm text-cyan-bright"
         >
           ▶
         </button>

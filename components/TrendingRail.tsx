@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { CoverArt, type CoverScene } from "@/components/CoverArt";
 import { PixelPlay } from "@/components/PixelIcons";
@@ -28,6 +28,7 @@ type TrendingRailProps = {
   limit?: number;
   scrollable?: boolean;
   variant?: "video" | "book";
+  banner?: ReactNode;
 };
 
 const defaultCardClassName =
@@ -42,6 +43,7 @@ export function TrendingRail({
   limit = 20,
   scrollable = true,
   variant = "video",
+  banner,
 }: TrendingRailProps) {
   const items = trendingTitles.slice(0, limit);
   const railRef = useRef<HTMLDivElement>(null);
@@ -70,6 +72,8 @@ export function TrendingRail({
           </span>
         </div>
       ) : null}
+
+      {banner ? <div className="mb-5">{banner}</div> : null}
 
       <div className="relative">
         <div

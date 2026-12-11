@@ -229,7 +229,9 @@
     font-family: var(--font-pixelify), ui-monospace, monospace;
   }
 
-  .platinum-box {
+  .platinum-box,
+  .scroll-arrow-left,
+  .scroll-arrow-right {
     position: relative;
     border-radius: 0;
     background-color: #0e1f22;
@@ -261,7 +263,9 @@
       filter 120ms steps(2);
   }
 
-  .platinum-box:hover {
+  .platinum-box:hover,
+  .scroll-arrow-left:hover,
+  .scroll-arrow-right:hover {
     box-shadow:
       inset 0 0 0 2px #3ce8ff,
       inset 0 0 0 4px #041012,
@@ -357,6 +361,14 @@
     animation: pixel-blink 1.1s steps(2, start) infinite;
   }
 
+  .scroll-arrow-left:active {
+    animation: btn-vibrate-left 300ms steps(2);
+  }
+
+  .scroll-arrow-right:active {
+    animation: btn-vibrate-right 300ms steps(2);
+  }
+
   .pixel-menu a .pixel-cursor {
     opacity: 0;
     transition: opacity 80ms steps(2);
@@ -394,6 +406,50 @@
   50%,
   100% {
     opacity: 0;
+  }
+}
+
+@keyframes btn-vibrate-left {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  12% {
+    rotate: -12deg;
+  }
+  30% {
+    rotate: -14deg;
+  }
+  50% {
+    rotate: -8deg;
+  }
+  70% {
+    rotate: -14deg;
+  }
+  88% {
+    rotate: 4deg;
+  }
+}
+
+@keyframes btn-vibrate-right {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  12% {
+    rotate: 12deg;
+  }
+  30% {
+    rotate: 14deg;
+  }
+  50% {
+    rotate: 8deg;
+  }
+  70% {
+    rotate: 14deg;
+  }
+  88% {
+    rotate: -4deg;
   }
 }
 

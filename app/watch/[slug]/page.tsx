@@ -4,6 +4,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { trendingTitles } from "@/lib/site";
 
+export const instant = false;
+
 export function generateStaticParams() {
   return trendingTitles.map((title) => ({ slug: title.slug }));
 }

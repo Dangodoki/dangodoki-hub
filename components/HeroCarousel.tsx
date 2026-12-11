@@ -346,7 +346,7 @@ export function HeroCarousel() {
             type="button"
             aria-label="Previous slide"
             onClick={goPrevious}
-            className="pixel-btn h-10 w-10 px-0 text-sm"
+            className="scroll-arrow-left h-10 w-10 p-0 font-display text-sm text-cyan-bright"
           >
             ◀
           </button>
@@ -354,7 +354,7 @@ export function HeroCarousel() {
             type="button"
             aria-label="Next slide"
             onClick={goNext}
-            className="pixel-btn h-10 w-10 px-0 text-sm"
+            className="scroll-arrow-right h-10 w-10 p-0 font-display text-sm text-cyan-bright"
           >
             ▶
           </button>
