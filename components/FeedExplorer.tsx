@@ -26,7 +26,23 @@ export function FeedExplorer() {
       <div className="relative left-1/2 w-screen -translate-x-1/2 px-4 sm:px-6 lg:px-8">
         <FeedFilterBar active={filter} onChange={setFilter} />
       </div>
-      <TrendingRail />
+      <TrendingRail id="trending" title="Trending" countLabel="TRENDING_NOW" />
+      <TrendingRail
+        id="streaming"
+        title="Streaming"
+        countLabel="STREAMING_NOW"
+        cardClassName="platinum-box group relative aspect-[6/5] w-44 shrink-0 overflow-hidden p-0 sm:w-60"
+      />
+      <TrendingRail
+        title="Streaming"
+        showHeader={false}
+        cardClassName="platinum-box group relative aspect-[6/5] w-44 shrink-0 overflow-hidden p-0 sm:w-60"
+      />
+      <TrendingRail
+        title="Streaming"
+        showHeader={false}
+        cardClassName="platinum-box group relative aspect-[6/5] w-44 shrink-0 overflow-hidden p-0 sm:w-60"
+      />
       <CreatorFeedGrid filter={filter} />
     </section>
   );

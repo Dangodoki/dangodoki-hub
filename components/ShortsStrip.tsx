@@ -108,7 +108,7 @@ export function ShortsStrip() {
           {shorts.map((short, index) => (
             <article
               key={`${short.title}-${index}`}
-              className="platinum-box group relative aspect-[9/16] w-36 shrink-0 overflow-hidden p-0 sm:w-44"
+              className="platinum-box group relative aspect-[9/16] w-44 shrink-0 overflow-hidden p-0 sm:w-56"
             >
               <div className="absolute inset-0 overflow-hidden">
                 <div className="absolute inset-0 transition-transform duration-300 group-hover:scale-105">

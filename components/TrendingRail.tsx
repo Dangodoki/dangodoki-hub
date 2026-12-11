@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { CoverArt, type CoverScene } from "@/components/CoverArt";
+import { PixelPlay } from "@/components/PixelIcons";
 import { trendingTitles } from "@/lib/site";
 
 const trendingScenes: CoverScene[] = [
@@ -20,7 +21,24 @@ const trendingScenes: CoverScene[] = [
 
 const trending = trendingTitles.slice(0, 20);
 
-export function TrendingRail() {
+type TrendingRailProps = {
+  id?: string;
+  title?: string;
+  countLabel?: string;
+  cardClassName?: string;
+  showHeader?: boolean;
+};
+
+const defaultCardClassName =
+  "platinum-box group relative aspect-[6/5] w-52 shrink-0 overflow-hidden p-0 sm:w-72";
+
+export function TrendingRail({
+  id,
+  title = "Trending",
+  countLabel = "TRENDING_NOW",
+  cardClassName = defaultCardClassName,
+  showHeader = true,
+}: TrendingRailProps) {
   const railRef = useRef<HTMLDivElement>(null);
 
   function scrollRail(direction: 1 | -1) {
@@ -33,18 +51,20 @@ export function TrendingRail() {
   }
 
   return (
-    <section id="trending" className="scroll-mt-24">
+    <section id={id} className="scroll-mt-24">
       <div className="relative left-1/2 w-screen -translate-x-1/2 px-4 sm:px-6 lg:px-8">
-      <div className="mb-5 flex items-center gap-3">
-        <span className="hazard-stripe h-2 w-8 shrink-0" aria-hidden />
-        <h2 className="font-display text-xl font-bold uppercase text-white">
-          [ Trending ]
-        </h2>
-        <span className="pixel-divider flex-1" aria-hidden />
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-border">
-          {`${trending.length} // TRENDING_NOW`}
-        </span>
-      </div>
+      {showHeader ? (
+        <div className="mb-5 flex items-center gap-3">
+          <span className="hazard-stripe h-2 w-8 shrink-0" aria-hidden />
+          <h2 className="font-display text-xl font-bold uppercase text-white">
+            [ {title} ]
+          </h2>
+          <span className="pixel-divider flex-1" aria-hidden />
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-border">
+            {`${trending.length} // ${countLabel}`}
+          </span>
+        </div>
+      ) : null}
 
       <div className="relative">
         <div
@@ -55,7 +75,7 @@ export function TrendingRail() {
             <Link
               key={title.slug}
               href={`/watch/${title.slug}`}
-              className="platinum-box group relative aspect-[6/5] w-40 shrink-0 overflow-hidden p-0 sm:w-52"
+              className={cardClassName}
             >
               <div className="absolute inset-0 overflow-hidden">
                 <div className="absolute inset-0 transition-transform duration-300 group-hover:scale-105">
@@ -72,6 +92,12 @@ export function TrendingRail() {
                 <span className="stamp-badge__label">{title.status}</span>
               </span>
 
+              <span className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                <span className="flex size-12 items-center justify-center border-2 border-void bg-void/70 text-cyan-bright transition-transform group-hover:scale-110">
+                  <PixelPlay className="size-5" />
+                </span>
+              </span>
+
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-void via-void/85 to-transparent p-2.5 pt-9">
                 <p className="line-clamp-1 text-sm font-semibold leading-5 text-white">
                   {title.title}
@@ -86,7 +112,7 @@ export function TrendingRail() {
 
         <button
           type="button"
-          aria-label="Scroll trending left"
+          aria-label={`Scroll ${title.toLowerCase()} left`}
           onClick={() => scrollRail(-1)}
           className="absolute left-5 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center border-2 border-slate-border bg-void/85 font-display text-sm text-cyan-bright transition-colors hover:border-cyan-bright hover:bg-cyan-core/15"
         >
@@ -94,7 +120,7 @@ export function TrendingRail() {
         </button>
         <button
           type="button"
-          aria-label="Scroll trending right"
+          aria-label={`Scroll ${title.toLowerCase()} right`}
           onClick={() => scrollRail(1)}
           className="absolute right-5 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center border-2 border-slate-border bg-void/85 font-display text-sm text-cyan-bright transition-colors hover:border-cyan-bright hover:bg-cyan-core/15"
         >
