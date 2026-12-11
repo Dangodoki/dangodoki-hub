@@ -19,14 +19,15 @@ const trendingScenes: CoverScene[] = [
   "chibi-turn",
 ];
 
-const trending = trendingTitles.slice(0, 20);
-
 type TrendingRailProps = {
   id?: string;
   title?: string;
   countLabel?: string;
   cardClassName?: string;
   showHeader?: boolean;
+  limit?: number;
+  scrollable?: boolean;
+  variant?: "video" | "book";
 };
 
 const defaultCardClassName =
@@ -38,7 +39,11 @@ export function TrendingRail({
   countLabel = "TRENDING_NOW",
   cardClassName = defaultCardClassName,
   showHeader = true,
+  limit = 20,
+  scrollable = true,
+  variant = "video",
 }: TrendingRailProps) {
+  const items = trendingTitles.slice(0, limit);
   const railRef = useRef<HTMLDivElement>(null);
 
   function scrollRail(direction: 1 | -1) {
@@ -61,7 +66,7 @@ export function TrendingRail({
           </h2>
           <span className="pixel-divider flex-1" aria-hidden />
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-border">
-            {`${trending.length} // ${countLabel}`}
+            {`${items.length} // ${countLabel}`}
           </span>
         </div>
       ) : null}
@@ -69,9 +74,13 @@ export function TrendingRail({
       <div className="relative">
         <div
           ref={railRef}
-          className="no-scrollbar flex gap-4 overflow-x-auto pb-4"
+          className={
+            scrollable
+              ? "no-scrollbar flex gap-4 overflow-x-auto pb-4"
+              : "flex flex-wrap gap-4 pb-4"
+          }
         >
-          {trending.map((title, index) => (
+          {items.map((title, index) => (
             <Link
               key={title.slug}
               href={`/watch/${title.slug}`}
@@ -85,6 +94,13 @@ export function TrendingRail({
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
               </div>
 
+              {variant === "book" ? (
+                <>
+                  <div className="absolute inset-y-0 left-0 w-2.5 border-r border-black/60 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
+                  <div className="absolute inset-y-1 right-0 w-1 bg-gradient-to-l from-[#e8e4da]/50 to-transparent" />
+                </>
+              ) : null}
+
               <span className="absolute left-3 top-3 border-2 border-void bg-void/85 px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-cyan-bright glitch-badge">
                 [ {title.rating} ]
               </span>
@@ -92,11 +108,13 @@ export function TrendingRail({
                 <span className="stamp-badge__label">{title.status}</span>
               </span>
 
-              <span className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                <span className="flex size-12 items-center justify-center border-2 border-void bg-void/70 text-cyan-bright transition-transform group-hover:scale-110">
-                  <PixelPlay className="size-5" />
+              {variant === "video" ? (
+                <span className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                  <span className="flex size-12 items-center justify-center border-2 border-void bg-void/70 text-cyan-bright transition-transform group-hover:scale-110">
+                    <PixelPlay className="size-5" />
+                  </span>
                 </span>
-              </span>
+              ) : null}
 
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-void via-void/85 to-transparent p-2.5 pt-9">
                 <p className="line-clamp-1 text-sm font-semibold leading-5 text-white">
@@ -110,22 +128,26 @@ export function TrendingRail({
           ))}
         </div>
 
-        <button
-          type="button"
-          aria-label={`Scroll ${title.toLowerCase()} left`}
-          onClick={() => scrollRail(-1)}
-          className="absolute left-5 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center border-2 border-slate-border bg-void/85 font-display text-sm text-cyan-bright transition-colors hover:border-cyan-bright hover:bg-cyan-core/15"
-        >
-          ◀
-        </button>
-        <button
-          type="button"
-          aria-label={`Scroll ${title.toLowerCase()} right`}
-          onClick={() => scrollRail(1)}
-          className="absolute right-5 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center border-2 border-slate-border bg-void/85 font-display text-sm text-cyan-bright transition-colors hover:border-cyan-bright hover:bg-cyan-core/15"
-        >
-          ▶
-        </button>
+        {scrollable ? (
+          <>
+            <button
+              type="button"
+              aria-label={`Scroll ${title.toLowerCase()} left`}
+              onClick={() => scrollRail(-1)}
+              className="absolute left-5 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center border-2 border-slate-border bg-void/85 font-display text-sm text-cyan-bright transition-colors hover:border-cyan-bright hover:bg-cyan-core/15"
+            >
+              ◀
+            </button>
+            <button
+              type="button"
+              aria-label={`Scroll ${title.toLowerCase()} right`}
+              onClick={() => scrollRail(1)}
+              className="absolute right-5 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center border-2 border-slate-border bg-void/85 font-display text-sm text-cyan-bright transition-colors hover:border-cyan-bright hover:bg-cyan-core/15"
+            >
+              ▶
+            </button>
+          </>
+        ) : null}
       </div>
       </div>
     </section>

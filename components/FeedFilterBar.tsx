@@ -15,7 +15,7 @@ export function FeedFilterBar({ active, onChange }: FeedFilterBarProps) {
       id="categories"
       role="tablist"
       aria-label="Community feed filters"
-      className="pixel-menu platinum-box flex scroll-mt-24 flex-wrap gap-2 p-2"
+      className="pixel-menu platinum-box flex scroll-mt-24 flex-wrap gap-2 px-2 py-3"
     >
       {feedFilters.filter((filter) => filter !== "SHORTS").map((filter) => {
         const selected = filter === active;

@@ -22,11 +22,20 @@ export function FeedExplorer() {
   }, []);
 
   return (
-    <section id="feed" className="scroll-mt-24 space-y-6">
+    <section id="feed" className="mt-6 scroll-mt-24 space-y-6">
       <div className="relative left-1/2 w-screen -translate-x-1/2 px-4 sm:px-6 lg:px-8">
         <FeedFilterBar active={filter} onChange={setFilter} />
       </div>
       <TrendingRail id="trending" title="Trending" countLabel="TRENDING_NOW" />
+      <TrendingRail
+        id="art"
+        title="Art"
+        countLabel="ART_NOW"
+        limit={5}
+        scrollable={false}
+        variant="book"
+        cardClassName="platinum-box group relative aspect-[2/3] min-w-36 flex-1 overflow-hidden p-0"
+      />
       <TrendingRail
         id="streaming"
         title="Streaming"
@@ -42,6 +51,15 @@ export function FeedExplorer() {
         title="Streaming"
         showHeader={false}
         cardClassName="platinum-box group relative aspect-[6/5] w-44 shrink-0 overflow-hidden p-0 sm:w-60"
+      />
+      <TrendingRail
+        id="manga"
+        title="Manga"
+        countLabel="MANGA_NOW"
+        limit={5}
+        scrollable={false}
+        variant="book"
+        cardClassName="platinum-box group relative aspect-[2/3] min-w-36 flex-1 overflow-hidden p-0"
       />
       <CreatorFeedGrid filter={filter} />
     </section>
