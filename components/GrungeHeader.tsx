@@ -14,6 +14,8 @@ type GrungeHeaderProps = {
   className?: string;
   brackets?: boolean;
   mirrorIndex?: number;
+  slotWidth?: number;
+  letterWidth?: number;
 };
 
 function slugify(text: string) {
@@ -25,9 +27,11 @@ export function GrungeHeader({
   className,
   brackets = true,
   mirrorIndex = -1,
+  slotWidth = SLOT,
+  letterWidth = LETTER_W,
 }: GrungeHeaderProps) {
   const letters = text.toUpperCase().split("");
-  const contentW = letters.length * SLOT;
+  const contentW = letters.length * slotWidth;
   const side = brackets ? 92 : 28;
   const viewW = contentW + side * 2;
   const lettersX = side;
@@ -81,19 +85,19 @@ export function GrungeHeader({
       >
         {letters.map((letter, i) => {
           if (letter === " ") return null;
-          const slotX = lettersX + i * SLOT;
+          const slotX = lettersX + i * slotWidth;
           const textEl = (
             <text
               x={slotX}
               y={GRUNGE_BASELINE}
-              textLength={LETTER_W}
+              textLength={letterWidth}
               lengthAdjust="spacingAndGlyphs"
             >
               {letter}
             </text>
           );
           if (i === mirrorIndex) {
-            const cx = slotX + LETTER_W / 2;
+            const cx = slotX + letterWidth / 2;
             return (
               <g key={i} transform={`translate(${2 * cx} 0) scale(-1 1)`}>
                 {textEl}

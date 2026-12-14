@@ -13,6 +13,17 @@ export const feedFilters = [
 export type FeedFilter = (typeof feedFilters)[number];
 export type FeedMedium = Exclude<FeedFilter, "ALL_DROPS">;
 
+export const mediumBadges: Record<FeedMedium, string> = {
+  ANIME: "ANIME",
+  MANGA: "MANGA",
+  ART: "ART",
+  SHORTS: "SHORT",
+  COSPLAY: "COSPLAY",
+  SHOP: "SHOP",
+};
+
+export const feedStatusBadges = ["NEW", "LIVE", "DROP", "WIP"] as const;
+
 export type FeedItem = {
   id: string;
   medium: FeedMedium;
