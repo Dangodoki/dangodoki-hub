@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { Navbar } from "@/components/Navbar";
+import { SiteFooter } from "@/components/SiteFooter";
+import { GrungeHeader } from "@/components/GrungeHeader";
 import { trendingTitles } from "@/lib/site";
 
 export const instant = false;
@@ -40,55 +41,58 @@ export default async function WatchPage({
 
   return (
     <>
-      <SiteHeader />
-      <main className="flex-1 bg-background">
+      <Navbar />
+      <main className="flex-1 bg-void">
         <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs uppercase tracking-[0.24em] text-primary">
+          <p className="font-mono text-xs uppercase tracking-[0.24em] text-cyan-bright">
             [ Now showing ]
           </p>
-          <h1 className="pixel-text mt-4 text-3xl uppercase leading-tight text-foreground sm:text-5xl">
-            {title.title}
+          <h1 className="mt-4">
+            <GrungeHeader
+              text={title.title}
+              className="block h-12 w-auto text-foreground sm:h-16"
+            />
           </h1>
-          <p className="mt-3 font-mono text-sm uppercase tracking-[0.18em] text-muted-foreground">
+          <p className="mt-3 font-mono text-sm uppercase tracking-[0.18em] text-slate-border">
             {title.meta} • {title.rating}
           </p>
 
-          <div className="mt-8 flex aspect-video items-center justify-center border-4 border-[#a8aba6] bg-[#0d0c0a] p-1">
-            <div className="flex h-full w-full items-center justify-center border-2 border-[#1c2730]">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#9e8d70]">
+          <div className="pixel-card mt-8 flex aspect-video items-center justify-center overflow-hidden p-1">
+            <div className="flex h-full w-full items-center justify-center border-2 border-slate-border/50">
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-slate-border">
                 [ Player placeholder // {title.title} ]
               </p>
             </div>
           </div>
 
-          <dl className="mt-8 grid gap-3 border-2 border-[#a8aba6] bg-[#2c3e47] p-4 sm:grid-cols-3">
-            <div className="border-2 border-[#1c2730] bg-[#0d0c0a] p-3">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#9e8d70]">
+          <dl className="pixel-card mt-8 grid gap-3 p-4 sm:grid-cols-3">
+            <div className="border-2 border-slate-border/50 bg-void p-3">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-border">
                 Episodes
               </dt>
-              <dd className="mt-1 text-sm font-semibold text-[#eae6dc]">
+              <dd className="mt-1 text-sm font-semibold text-white">
                 {title.episodes}
               </dd>
             </div>
-            <div className="border-2 border-[#1c2730] bg-[#0d0c0a] p-3">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#9e8d70]">
+            <div className="border-2 border-slate-border/50 bg-void p-3">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-border">
                 Status
               </dt>
-              <dd className="mt-1 text-sm font-semibold text-[#eae6dc]">
+              <dd className="mt-1 text-sm font-semibold text-white">
                 {title.status}
               </dd>
             </div>
-            <div className="border-2 border-[#1c2730] bg-[#0d0c0a] p-3">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#9e8d70]">
+            <div className="border-2 border-slate-border/50 bg-void p-3">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-border">
                 Audio
               </dt>
-              <dd className="mt-1 text-sm font-semibold text-[#eae6dc]">
+              <dd className="mt-1 text-sm font-semibold text-white">
                 {title.audio}
               </dd>
             </div>
           </dl>
 
-          <p className="mt-6 max-w-3xl text-base leading-7 text-foreground">
+          <p className="mt-6 max-w-3xl text-base leading-7 text-[#dce9ea]">
             {title.synopsis}
           </p>
         </div>

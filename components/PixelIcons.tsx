@@ -63,6 +63,37 @@ export function PixelCart({ className }: PixelIconProps) {
   );
 }
 
+export function PixelSearch({ className }: PixelIconProps) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      aria-hidden
+      focusable="false"
+      className={className}
+    >
+      <rect
+        x="3"
+        y="3"
+        width="9"
+        height="9"
+        rx="2"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
+      <line
+        x1="11"
+        y1="11"
+        x2="14"
+        y2="14"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="square"
+      />
+    </svg>
+  );
+}
+
 export function PixelSignal({ className }: PixelIconProps) {
   return (
     <PixelIcon className={className}>

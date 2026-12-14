@@ -32,7 +32,7 @@ type TrendingRailProps = {
 };
 
 const defaultCardClassName =
-  "platinum-box group relative aspect-[6/5] w-52 shrink-0 overflow-hidden p-0 sm:w-72";
+  "pixel-card group relative aspect-[3/2] w-60 shrink-0 overflow-hidden p-0 sm:w-80";
 
 export function TrendingRail({
   id,
@@ -75,13 +75,13 @@ export function TrendingRail({
 
       {banner ? <div className="mb-5">{banner}</div> : null}
 
-      <div className="relative">
+      <div className="relative -mx-4 sm:-mx-6 lg:-mx-8">
         <div
           ref={railRef}
           className={
             scrollable
-              ? "no-scrollbar flex gap-4 overflow-x-auto pb-4"
-              : "flex flex-wrap gap-4 pb-4"
+              ? "no-scrollbar flex gap-4 overflow-x-auto px-4 pb-4 sm:px-6 lg:px-8"
+              : "flex flex-wrap gap-4 px-4 pb-4 sm:px-6 lg:px-8"
           }
         >
           {items.map((title, index) => (
@@ -138,7 +138,7 @@ export function TrendingRail({
               type="button"
               aria-label={`Scroll ${title.toLowerCase()} left`}
               onClick={() => scrollRail(-1)}
-              className="absolute left-5 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center border-2 border-slate-border bg-void/85 font-display text-sm text-cyan-bright transition-colors hover:border-cyan-bright hover:bg-cyan-core/15"
+              className="scroll-arrow-left absolute left-5 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center p-0 font-display text-sm text-cyan-bright"
             >
               ◀
             </button>
@@ -146,7 +146,7 @@ export function TrendingRail({
               type="button"
               aria-label={`Scroll ${title.toLowerCase()} right`}
               onClick={() => scrollRail(1)}
-              className="absolute right-5 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center border-2 border-slate-border bg-void/85 font-display text-sm text-cyan-bright transition-colors hover:border-cyan-bright hover:bg-cyan-core/15"
+              className="scroll-arrow-right absolute right-5 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center p-0 font-display text-sm text-cyan-bright"
             >
               ▶
             </button>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { cn } from "cn";
 import { CoverArt, type CoverScene } from "@/components/CoverArt";
+import { GrungeHeader } from "@/components/GrungeHeader";
 
 type HeroAction = {
   label: string;
@@ -221,7 +222,7 @@ export function HeroCarousel() {
                 className="absolute inset-0 opacity-[0.07]"
                 style={{
                   backgroundImage:
-                    "radial-gradient(rgba(240, 246, 247, 0.55) 1px, transparent 1.5px)",
+                    "radial-gradient(color-mix(in srgb, var(--dgo-ink) 55%, transparent) 1px, transparent 1.5px)",
                   backgroundSize: "4px 4px",
                 }}
               />
@@ -237,20 +238,20 @@ export function HeroCarousel() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(90deg, #041012 0%, rgba(4,16,18,0.88) 45%, rgba(4,16,18,0.2) 100%)",
+                    "linear-gradient(90deg, var(--dgo-void) 0%, color-mix(in srgb, var(--dgo-void) 88%, transparent) 45%, color-mix(in srgb, var(--dgo-void) 20%, transparent) 100%)",
                 }}
               />
               <div
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(0deg, #041012 0%, transparent 40%)",
+                    "linear-gradient(0deg, var(--dgo-void) 0%, transparent 40%)",
                 }}
               />
 
               <span
                 aria-hidden
-                className="outline-pixel-text absolute bottom-4 left-4 select-none font-display text-[7rem] leading-[0.8] opacity-15 sm:text-[11rem]"
+                className="outline-pixel-text absolute bottom-4 left-4 select-none font-retro text-[7rem] leading-[0.8] opacity-15 sm:text-[11rem]"
               >
                 {slide.index}
               </span>
@@ -270,11 +271,11 @@ export function HeroCarousel() {
                       </span>
                     </div>
 
-                    <h2
-                      className="mt-4 font-display text-3xl font-bold uppercase leading-[1.05] text-white md:text-5xl"
-                      style={{ textShadow: "2px 2px 0px #041012" }}
-                    >
-                      {slide.title}
+                    <h2 className="mt-4">
+                      <GrungeHeader
+                        text={slide.title}
+                        className="block h-12 w-auto text-white sm:h-14"
+                      />
                     </h2>
 
                     <div className="mt-5 max-w-xl border-2 border-slate-border bg-panel/90 p-4">
@@ -313,30 +314,30 @@ export function HeroCarousel() {
         })}
 
         <div className="pointer-events-none absolute inset-0 z-[5]">
-          <span className="absolute left-4 top-4 font-mono text-xl text-cyan-bright/30" aria-hidden>
+          <span className="absolute left-4 top-4 font-mono text-xl text-ochre/30" aria-hidden>
             +
           </span>
-          <span className="absolute right-4 top-4 font-mono text-xl text-cyan-bright/30" aria-hidden>
+          <span className="absolute right-4 top-4 font-mono text-xl text-ochre/30" aria-hidden>
             +
           </span>
-          <span className="absolute bottom-6 left-4 font-mono text-xl text-cyan-bright/30" aria-hidden>
+          <span className="absolute bottom-6 left-4 font-mono text-xl text-ochre/30" aria-hidden>
             +
           </span>
-          <span className="absolute bottom-6 right-4 font-mono text-xl text-cyan-bright/30" aria-hidden>
+          <span className="absolute bottom-6 right-4 font-mono text-xl text-ochre/30" aria-hidden>
             +
           </span>
           <div
             className="absolute inset-y-0 left-0 w-8 opacity-[0.07]"
             style={{
               backgroundImage:
-                "repeating-linear-gradient(-45deg, #c82828 0 8px, transparent 8px 16px)",
+                "repeating-linear-gradient(-45deg, var(--dgo-red) 0 8px, transparent 8px 16px)",
             }}
           />
           <div
             className="absolute inset-y-0 right-0 w-8 opacity-[0.07]"
             style={{
               backgroundImage:
-                "repeating-linear-gradient(-45deg, #3ce8ff 0 8px, transparent 8px 16px)",
+                "repeating-linear-gradient(-45deg, var(--dgo-accent) 0 8px, transparent 8px 16px)",
             }}
           />
         </div>
@@ -404,7 +405,7 @@ export function HeroCarousel() {
                   {isActive ? (
                     <span
                       key={`${slide.id}-progress`}
-                      className="hero-progress absolute bottom-0 left-0 h-1 bg-cyan-bright"
+                      className="hero-progress absolute bottom-0 left-0 h-1 bg-ochre"
                       style={{ animationPlayState: isPaused ? "paused" : "running" }}
                       aria-hidden
                     />

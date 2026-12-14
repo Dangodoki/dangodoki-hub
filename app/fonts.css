@@ -1,0 +1,14 @@
+@theme inline {
+  --font-sans: var(--font-chakra-petch);
+  --font-mono: var(--font-special-elite);
+  --font-meta: var(--font-special-elite);
+  --font-condensed: var(--font-special-elite);
+  --font-pixel: var(--font-chakra-petch);
+  --font-pixel-body: var(--font-chakra-petch);
+  --font-heading: var(--font-chakra-petch);
+  --font-display: var(--font-chakra-petch);
+  --font-body: var(--font-chakra-petch);
+  --font-stencil: var(--font-chakra-petch);
+  --font-typewriter: var(--font-special-elite);
+  --font-retro: var(--font-pixelify);
+}
