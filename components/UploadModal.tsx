@@ -69,7 +69,7 @@ export function UploadModal({ open, onClose }: UploadModalProps) {
         onClick={onClose}
       />
 
-      <div className="platinum-box relative z-10 w-full max-w-2xl p-5 sm:p-6">
+      <div className="platinum-box relative z-10 max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto p-5 sm:p-6">
         <div className="flex items-center justify-between gap-4">
           <p className="border-2 border-slate-border bg-void px-2 py-1 font-display text-[10px] uppercase tracking-[0.24em] text-cyan-bright">
             [ UPLOAD_DROP ]

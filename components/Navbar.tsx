@@ -1,25 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import type { FeedFilter } from "@/lib/feed";
+import Link from "next/link";
 import { PixelSearch, PixelSignal } from "@/components/PixelIcons";
 import { DangodokiLogo } from "@/components/DangodokiLogo";
 import { UploadModal } from "@/components/UploadModal";
 
-const mediumLinks: { number: string; label: string; medium: FeedFilter }[] = [
-  { number: "01", label: "STREAM", medium: "ANIME" },
-  { number: "02", label: "MANGA", medium: "MANGA" },
-  { number: "03", label: "ART", medium: "ART" },
-  { number: "04", label: "SHORTS", medium: "SHORTS" },
-  { number: "05", label: "COSPLAY", medium: "COSPLAY" },
-  { number: "06", label: "SHOP", medium: "SHOP" },
-];
-
-function dispatchFilter(medium: FeedFilter) {
-  window.dispatchEvent(
-    new CustomEvent<FeedFilter>("dangodoki:filter", { detail: medium }),
-  );
-}
+const mediumLinks = [
+  { number: "01", label: "STREAM", href: "/streaming" },
+  { number: "02", label: "MANGA", href: "/manga" },
+  { number: "03", label: "ART", href: "/art" },
+  { number: "04", label: "SHORTS", href: "/shorts" },
+  { number: "05", label: "COSPLAY", href: "/cosplay" },
+  { number: "06", label: "SHOP", href: "/shop" },
+  { number: "07", label: "MUSIC", href: "/music" },
+] as const;
 
 export function Navbar() {
   const [uploadOpen, setUploadOpen] = useState(false);
@@ -28,12 +23,12 @@ export function Navbar() {
     <>
       <header className="sticky top-0 z-30 border-b-2 border-slate-border/70 bg-void/85 backdrop-blur-sm">
         <div className="flex h-16 items-center">
-          <a
-            href="#top"
+          <Link
+            href="/"
             className="nav-shadow flex h-full shrink-0 items-center justify-center px-4 text-cyan-bright sm:px-6 lg:w-60 lg:shrink lg:px-0"
           >
             <DangodokiLogo className="block h-9 w-auto" />
-          </a>
+          </Link>
 
           <div className="mx-auto flex min-w-0 flex-1 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
             <nav
@@ -41,17 +36,16 @@ export function Navbar() {
               className="hidden min-w-0 flex-1 items-center gap-5 overflow-x-auto [justify-content:safe_center] lg:flex"
             >
               {mediumLinks.map((link) => (
-                <a
-                  key={link.medium}
-                  href="#feed"
-                  onClick={() => dispatchFilter(link.medium)}
+                <Link
+                  key={link.href}
+                  href={link.href}
                   className="nav-shadow--grunge shrink-0 px-2 py-1 text-center font-mono text-sm font-medium uppercase leading-none tracking-[0.12em] text-[#9db4b8] transition-colors hover:bg-cyan-core/10 hover:text-white"
                 >
                   <span className="block text-[11px] text-slate-border">
                     {link.number}
                   </span>
                   {link.label}
-                </a>
+                </Link>
               ))}
             </nav>
 
@@ -88,14 +82,13 @@ export function Navbar() {
           className="flex gap-1 overflow-x-auto border-t border-slate-border/40 px-4 py-2 lg:hidden"
         >
           {mediumLinks.map((link) => (
-            <a
-              key={link.medium}
-              href="#feed"
-              onClick={() => dispatchFilter(link.medium)}
+            <Link
+              key={link.href}
+              href={link.href}
               className="nav-shadow--grunge shrink-0 px-2 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#9db4b8] hover:text-white"
             >
               {link.number}. {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
       </header>

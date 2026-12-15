@@ -8,6 +8,7 @@ export const feedFilters = [
   "SHORTS",
   "COSPLAY",
   "SHOP",
+  "MUSIC",
 ] as const;
 
 export type FeedFilter = (typeof feedFilters)[number];
@@ -20,6 +21,7 @@ export const mediumBadges: Record<FeedMedium, string> = {
   SHORTS: "SHORT",
   COSPLAY: "COSPLAY",
   SHOP: "SHOP",
+  MUSIC: "MUSIC",
 };
 
 export const feedStatusBadges = ["NEW", "LIVE", "DROP", "WIP"] as const;

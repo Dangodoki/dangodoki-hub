@@ -40,7 +40,7 @@ export function FeedExplorer() {
                 <div className="min-w-0">
                   <GrungeHeader
                     text="Art gallery // creator drops"
-                    className="block h-10 w-auto text-white"
+                    className="block h-10 w-auto max-w-full text-white"
                   />
                   <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-border">
                     12 pieces • new drops daily • buy originals • support the artist
@@ -147,7 +147,7 @@ export function FeedExplorer() {
                 <div className="min-w-0">
                   <GrungeHeader
                     text="Manga shelf // weekly chapters"
-                    className="block h-10 w-auto text-white"
+                    className="block h-10 w-auto max-w-full text-white"
                   />
                   <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-border">
                     20 series • new drops every friday • read anywhere • support the mangaka
@@ -251,7 +251,7 @@ export function FeedExplorer() {
                 <div className="min-w-0">
                   <GrungeHeader
                     text="Cosplay fits // creator drops"
-                    className="block h-10 w-auto text-white"
+                    className="block h-10 w-auto max-w-full text-white"
                   />
                   <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-border">
                     12 fits • new drops weekly • vote on the next character
@@ -350,7 +350,7 @@ export function FeedExplorer() {
                 <div className="min-w-0">
                   <GrungeHeader
                     text="Merch rack // weekly drops"
-                    className="block h-10 w-auto text-white"
+                    className="block h-10 w-auto max-w-full text-white"
                   />
                   <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-border">
                     24 items • new stock every friday • worldwide shipping • buyer protection

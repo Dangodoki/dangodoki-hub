@@ -1,11 +1,16 @@
+import Link from "next/link";
+
 const sideLinks = [
-  { label: "Home", href: "#top" },
-  { label: "Trending", href: "#trending" },
-  { label: "Manga", href: "#manga" },
-  { label: "Art", href: "#art" },
-  { label: "Streaming", href: "#streaming" },
-  { label: "Shorts", href: "#shorts" },
-  { label: "Feed", href: "#feed" },
+  { label: "Home", href: "/" },
+  { label: "Trending", href: "/#trending" },
+  { label: "Manga", href: "/manga" },
+  { label: "Art", href: "/art" },
+  { label: "Streaming", href: "/streaming" },
+  { label: "Shorts", href: "/shorts" },
+  { label: "Cosplay", href: "/cosplay" },
+  { label: "Shop", href: "/shop" },
+  { label: "Music", href: "/music" },
+  { label: "Feed", href: "/#feed" },
 ] as const;
 
 export function SideNav() {
@@ -18,12 +23,12 @@ export function SideNav() {
         <ul className="space-y-1">
           {sideLinks.map((link) => (
             <li key={link.href}>
-              <a
+              <Link
                 href={link.href}
                 className="block border-2 border-transparent px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#9db4b8] transition-colors hover:border-slate-border/60 hover:bg-cyan-core/10 hover:text-white"
               >
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

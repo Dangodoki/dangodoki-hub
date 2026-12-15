@@ -42,15 +42,15 @@ export default async function WatchPage({
   return (
     <>
       <Navbar />
-      <main className="flex-1 bg-void">
-        <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
+      <main className="flex-1 overflow-x-clip bg-void">
+        <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
           <p className="font-mono text-xs uppercase tracking-[0.24em] text-cyan-bright">
             [ Now showing ]
           </p>
           <h1 className="mt-4">
             <GrungeHeader
               text={title.title}
-              className="block h-12 w-auto text-foreground sm:h-16"
+              className="block h-12 w-auto max-w-full text-foreground sm:h-16"
             />
           </h1>
           <p className="mt-3 font-mono text-sm uppercase tracking-[0.18em] text-slate-border">

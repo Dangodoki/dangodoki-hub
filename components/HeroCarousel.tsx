@@ -274,7 +274,7 @@ export function HeroCarousel() {
                     <h2 className="mt-4">
                       <GrungeHeader
                         text={slide.title}
-                        className="block h-12 w-auto text-white sm:h-14"
+                        className="block h-12 w-auto max-w-full text-white sm:h-14"
                       />
                     </h2>
 
@@ -387,7 +387,7 @@ export function HeroCarousel() {
                   aria-current={isActive ? "true" : undefined}
                   onClick={() => goTo(index)}
                   className={cn(
-                    "slide-dot relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-md border-2 transition-colors sm:h-14 sm:w-14",
+                    "slide-dot relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-md border-2 transition-colors sm:h-14 sm:w-14",
                     isActive
                       ? "border-cyan-bright bg-cyan-core/15 text-white"
                       : "border-slate-border/60 bg-panel/70 text-[#9db4b8] hover:border-cyan-core hover:text-white",
