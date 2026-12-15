@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const sideLinks = [
+export const sideLinks = [
   { label: "Home", href: "/" },
   { label: "Trending", href: "/#trending" },
   { label: "Manga", href: "/manga" },

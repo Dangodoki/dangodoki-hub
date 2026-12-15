@@ -491,6 +491,13 @@
   --dgo-panel: #0e1f22;
 }
 
+/* ---------- mobile tab bar clearance ---------- */
+@media (width < 64rem) {
+  body {
+    padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+  }
+}
+
 /* border lines adopt the warm taupe; muted text keeps its teal tone */
 .text-slate-border {
   color: #4a7c85;
